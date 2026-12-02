@@ -41,6 +41,28 @@ function useOnline() {
   return online;
 }
 
+// Header aplikasi (juga dipakai halaman pratinjau pengembangan)
+export function Header({ showRules, onRules, onExit }) {
+  const { t } = useLang();
+  const online = useOnline();
+  return (
+    <header className="topbar">
+      <h1><Icon name="logo" /> <span className="title-text">{t('appTitle')}</span></h1>
+      <div className="top-right">
+        {!online && <span className="offline" role="status"><i /> <span className="offline-text">{t('offline')}</span></span>}
+        <LangSwitch />
+        {showRules && (
+          <button className="ghost icon-btn" onClick={onRules} aria-label={t('header.rules')} title={t('header.rules')}>
+            <Icon name="book" />
+          </button>
+        )}
+        <SoundToggle />
+        <button className="ghost small" onClick={onExit}>{t('header.exit')}</button>
+      </div>
+    </header>
+  );
+}
+
 // Layar "Lanjutkan permainan?" saat ada simpanan
 function Resume({ data, onContinue, onNew }) {
   const { lang, t } = useLang();
@@ -66,13 +88,11 @@ function Resume({ data, onContinue, onNew }) {
 }
 
 export default function App() {
-  const { t } = useLang();
   const [ok, setOk] = useState(readAge);
   const [saved, setSaved] = useState(() => loadGame());
   const [setup, setSetup] = useState(null);
   const [resumeData, setResumeData] = useState(null);
   const [rulesOpen, setRulesOpen] = useState(false);
-  const online = useOnline();
 
   // Setiap tombol yang aktif berbunyi klik
   useEffect(() => {
@@ -133,20 +153,7 @@ export default function App() {
 
   return (
     <>
-      <header className="topbar">
-        <h1><Icon name="logo" /> {t('appTitle')}</h1>
-        <div className="top-right">
-          {!online && <span className="offline" role="status"><i /> {t('offline')}</span>}
-          <LangSwitch />
-          {!setup && (
-            <button className="ghost icon-btn" onClick={() => setRulesOpen(true)} aria-label={t('header.rules')} title={t('header.rules')}>
-              <Icon name="book" />
-            </button>
-          )}
-          <SoundToggle />
-          <button className="ghost small" onClick={leave}>{t('header.exit')}</button>
-        </div>
-      </header>
+      <Header showRules={!setup} onRules={() => setRulesOpen(true)} onExit={leave} />
       {screen}
       <RulesModal open={rulesOpen} onClose={() => setRulesOpen(false)} />
     </>

@@ -265,6 +265,8 @@ export default function Game({ setup, saved = null, onExit }) {
             <Icon name="book" />
           </button>
         </div>
+        {/* panel-main: bilah aksi (pemain, giliran, dadu) — menempel di bawah layar pada HP */}
+        <div className="panel-main">
         <div className="players">
           {players.map((p, i) => (
             <div key={i} className={`pl ${i === turn ? 'active' : ''}`} style={{ '--c': p.color }}>
@@ -277,6 +279,7 @@ export default function Game({ setup, saved = null, onExit }) {
         <p className="turn-msg">{bonus && !card && `${t('game.bonus')} `}<b>{t('game.turn', { name: me.name })}</b></p>
         <Dice3D value={dice} turns={spins} onClick={roll} disabled={busy || !!card || paused} label={t('game.rollAria')} />
         <p className="muted hint">{t('game.tap')}</p>
+        </div>
         <p className="code-line">
           {t('levelNames')[level]} · {t('game.reached')} <b>{peak ? steps[peak - 1] : t('start')}</b> · {t('game.board')} <b>{board.code}</b>
         </p>

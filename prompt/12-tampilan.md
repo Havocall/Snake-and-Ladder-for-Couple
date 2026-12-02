@@ -61,14 +61,30 @@ Komponen:
 - Banner giliran & tingkat: pita tipis di atas papan, muncul-hilang halus.
 - Toast kecil untuk event (mis. "+1 pakaian dilepas").
 
-Layout:
-- Desktop ≥ 1024px: papan kiri sebesar mungkin — min(880px, tinggi layar − 96px,
-  lebar layar − 356px) sehingga seluruh papan terlihat tanpa scroll — + panel kanan 300px.
-- Papan memakai `container-type: inline-size`; ukuran isi kotak (nomor, label tantangan,
-  ikon, pion, jarak dua pion) memakai satuan `cqi` agar ikut membesar bersama papan,
-  dibatasi clamp() supaya tetap terbaca di HP dan tidak raksasa di layar besar.
-- Tablet/HP: papan selebar layar, panel menjadi bottom sheet yang bisa ditarik; tombol
-  dadu 3D mengambang di tengah bawah (FAB 88px).
+Layout responsif (PC, tablet, HP — potret & lanskap):
+- Gunakan satuan `dvh` (fallback `vh`) agar tinggi tidak tertutup bilah browser HP, dan
+  `env(safe-area-inset-*)` + meta viewport `viewport-fit=cover` untuk HP berponi.
+- Tidak boleh ada scroll horizontal di ukuran apa pun (uji 360 px).
+- PC & laptop (lebar > 1024 px): papan kiri sebesar mungkin — min(880px, tinggi layar − 96px,
+  lebar layar − 356px) — + panel kanan 300px yang menempel (sticky).
+- Tablet & HP potret (≤ 1024 px):
+  * Papan selebar layar (maks 880px) di atas.
+  * Panel dibagi dua: `panel-main` (dua pemain, giliran, dadu) menjadi BILAH AKSI TETAP di
+    bawah layar — [pemain 1] [dadu] [pemain 2] — supaya dadu selalu terjangkau jempol tanpa
+    scroll; `panel-extra` (langkah, aturan, kode papan, Jeda, Ulang, Ganti Pemain) mengalir
+    di bawah papan. Beri ruang bawah sebesar tinggi bilah + safe area.
+  * Dadu 72px, tombol minimal 44px (ukuran sentuh).
+- HP lanskap (tinggi ≤ 560 px): dua kolom — papan setinggi layar di kiri, panel bergulir di
+  kanan (bilah aksi tidak tetap).
+- Header di HP: teks judul disembunyikan (logo saja), tombol ikon 36px, slider volume
+  disembunyikan; tidak boleh terpotong di 360 px.
+- Modal (kartu, aturan, jeda) di HP: lebar penuh dengan margin 12px, tinggi maks
+  `100dvh − 24px`, isi bisa di-scroll; tombol aksi kartu ditumpuk selebar kartu.
+- Setup wizard di HP: satu kolom, tombol navigasi selebar layar.
+- Uji visual: halaman pratinjau khusus pengembangan `preview.html?screen=…&lang=…`
+  (gate, setup, game, card, rules, pause) yang TIDAK ikut build produksi, lalu screenshot di
+  360×740, 390×844, 844×390, 768×1024, 1366×768, 1920×1080.
+
 - Fokus keyboard terlihat (outline champagne 2px), kontras teks minimal WCAG AA,
   semua animasi dihormati oleh prefers-reduced-motion.
 ```
