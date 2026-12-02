@@ -15,7 +15,7 @@ test('semua efek aman dipanggil tanpa AudioContext', () => {
 test('pengaturan default tersedia', () => {
   const s = sound.getSettings();
   assert.equal(typeof s.volume, 'number');
-  assert.equal(typeof s.music, 'boolean');
+  assert.equal(s.music, false, 'musik latar harus mati secara default');
 });
 
 test('suara hitung mundur aman dan nada tik naik saat waktu menipis', () => {

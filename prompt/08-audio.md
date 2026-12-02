@@ -28,12 +28,18 @@ Efek suara (sfx), masing-masing ≤ 1,5 detik:
 - win()       : fanfare singkat + kilau (nada tinggi acak).
 - pause()     : nada turun lembut saat tombol Stop.
 
-Musik latar (opsional, default menyala, bisa dimatikan terpisah):
-- Pad lembut (2 oscillator detune, filter low-pass) + detak jantung (dua "dum" pendek).
-- setZone(1|2|3): tempo detak jantung 60 → 85 → 110 BPM dan filter makin terbuka di
-  zona atas. Transisi halus 2 detik.
+Musik latar (opsional, MATI secara default — dinyalakan lewat tombol musik):
+- Ambient lembut, bukan bunyi kasar: pad gelombang SINUS (bukan sawtooth) dengan masuk
+  perlahan (attack ±2 detik) + arpeggio pelan seperti kotak musik, lewat filter low-pass
+  hangat dan sedikit gema (delay 0,38 dtk, feedback 0,28). Tanpa detak jantung.
+- Progresi akor berulang Cmaj7 → Am7 → Fmaj7 → G6, 8 detik per akor; pad antar akor
+  saling menyambung agar tidak terputus.
+- Volume musik jauh di bawah efek suara (bus musik ±0,35, tiap nada 0,025–0,05).
+- setZone(1|2|3): hanya membuat suara sedikit lebih terang (filter 1100 → 1400 → 1800 Hz),
+  transisi halus 2 detik. Tempo tidak berubah.
 - Musik otomatis mengecil (duck) saat kartu dengan timer berjalan dan saat jeda.
-- startMusic() / stopMusic(); berhenti saat tab disembunyikan (visibilitychange).
+- startMusic() / stopMusic(); saat dihentikan, nada yang terjadwal dibiarkan memudar.
+  Berhenti saat tab disembunyikan (visibilitychange).
 
 UI:
 - Komponen src/SoundToggle.jsx di header: tombol `icon-btn` berisi ikon SVG speaker/speaker-coret

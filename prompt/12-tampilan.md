@@ -62,7 +62,11 @@ Komponen:
 - Toast kecil untuk event (mis. "+1 pakaian dilepas").
 
 Layout:
-- Desktop ≥ 1024px: papan kiri (maks 640px) + panel kanan 320px.
+- Desktop ≥ 1024px: papan kiri sebesar mungkin — min(880px, tinggi layar − 96px,
+  lebar layar − 356px) sehingga seluruh papan terlihat tanpa scroll — + panel kanan 300px.
+- Papan memakai `container-type: inline-size`; ukuran isi kotak (nomor, label tantangan,
+  ikon, pion, jarak dua pion) memakai satuan `cqi` agar ikut membesar bersama papan,
+  dibatasi clamp() supaya tetap terbaca di HP dan tidak raksasa di layar besar.
 - Tablet/HP: papan selebar layar, panel menjadi bottom sheet yang bisa ditarik; tombol
   dadu 3D mengambang di tengah bawah (FAB 88px).
 - Fokus keyboard terlihat (outline champagne 2px), kontras teks minimal WCAG AA,

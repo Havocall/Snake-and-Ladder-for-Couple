@@ -136,7 +136,7 @@ export default function Board({ board, players, turn, dares, override, climbing,
           <div
             key={i}
             className={`token ${i === turn ? 'active' : ''} ${moving ? 'sliding' : ''} ${climbing && i === turn ? 'climbing' : ''}`}
-            style={{ left: moving ? `${x}%` : `calc(${x}% + ${i ? 7 : -7}px)`, top: `${y}%`, '--c': p.color }}
+            style={{ left: moving ? `${x}%` : `calc(${x}% ${i ? '+' : '-'} 0.9cqi)`, top: `${y}%`, '--c': p.color }}
             aria-label={t('board.token', { name: p.name, n: p.pos })}
           >
             <span className="symbol">{p.symbol}</span>
