@@ -1,88 +1,88 @@
-# Ular Tangga Cinta
+# Ular Tangga Cinta — Snakes & Ladders for Couples
 
-Permainan ular tangga berbasis web untuk **pasangan dewasa (21+)**. Setiap kotak bisa memunculkan tantangan, hadiah, atau pertanyaan jujur yang intensitasnya naik bertahap seiring naiknya pion — dari pujian dan pelukan sampai keintiman, sesuai level dan batasan yang kalian sepakati.
+A web-based snakes and ladders game for **adult couples (21+)**. Every square can trigger a dare, a gift, or a truth question, and the intensity rises gradually as your tokens climb the board — from compliments and hugs all the way to intimacy, within the level and limits you both agree on.
 
-*A web-based snakes & ladders game for adult couples (21+), available in Indonesian and English.*
+Available in **English** and **Indonesian**.
 
-> **Konten dewasa.** Aplikasi ini berisi konten seksual eksplisit untuk pasangan dewasa yang saling setuju. Jangan dimainkan oleh atau di depan anak di bawah umur. Gerbang 21+ di aplikasi hanyalah konfirmasi usia, bukan pengaman.
+> **Adult content.** This app contains explicit sexual content intended for consenting adult couples. Do not play it with or around minors. The 21+ gate in the app is an age confirmation only, not access control.
 
-## Fitur
+## Features
 
-- **Papan acak tapi seimbang** — posisi ular, tangga, dan kotak spesial diacak dari kode papan 6 karakter, lalu diuji dengan simulasi agar lama permainan tetap wajar. Kode yang sama selalu menghasilkan papan yang sama.
-- **Kurva intensitas 10 langkah** — kartu tidak pernah melompat lebih dari satu langkah di atas yang sudah dilakukan pasangan, termasuk saat naik tangga panjang.
-- **4 level & daftar batasan** — Manis, Hangat, Panas, Liar. Aktivitas yang tidak dicentang tidak akan pernah muncul.
-- **Persetujuan dulu** — kata aman selalu terlihat, tombol Jeda, dan kartu intens selalu bisa dilewati tanpa hukuman.
-- **Ribuan kartu** — kartu tulisan tangan plus generator kalimat yang dikurasi, tanpa pengulangan dalam satu game.
-- **Dua bahasa** — Indonesia dan Inggris, untuk antarmuka dan seluruh isi kartu.
-- **Hidup & elegan** — dadu 3D, animasi naik tangga dan meluncur di ular, timer dengan hitung mundur bertahap, efek suara dan musik latar (Web Audio, tanpa file audio).
-- **Tidak hilang saat refresh** — progres tersimpan otomatis di perangkat dan aplikasi tetap bisa dibuka saat internet putus (service worker).
-- **Ramah aksesibilitas** — navigasi keyboard, label pembaca layar, kontras warna WCAG AA, dan menghormati pengaturan "kurangi gerakan".
+- **Random yet balanced boards** — snakes, ladders, and special squares are placed from a 6-character board code, then validated with Monte Carlo simulations so games stay a reasonable length. The same code always produces the same board.
+- **10-step intensity curve** — cards never jump more than one step above what the couple has already completed, even after climbing a long ladder.
+- **4 levels and a limits checklist** — Sweet, Warm, Hot, Wild. Activities you leave unchecked will never appear.
+- **Consent first** — the safe word is always visible, there is a Pause button, and intense cards can always be skipped without penalty.
+- **Thousands of cards** — handwritten cards plus a curated sentence generator, with no repeats within a game.
+- **Two languages** — English and Indonesian, covering both the interface and every card.
+- **Lively and elegant** — 3D dice, ladder-climbing and snake-sliding animations, a countdown timer that changes as time runs out, sound effects and background music (Web Audio, no audio files).
+- **Survives a refresh** — progress is saved automatically on the device, and the app still opens when the connection drops (service worker).
+- **Accessible** — keyboard navigation, screen reader labels, WCAG AA color contrast, and support for "reduce motion".
 
-## Teknologi
+## Tech stack
 
 - [React 18](https://react.dev) + [Vite](https://vite.dev)
-- JavaScript murni tanpa library tambahan (tanpa backend, tanpa database)
-- Tes dengan `node:test` bawaan Node.js
-- Deploy sebagai situs statis di [Vercel](https://vercel.com)
+- Plain JavaScript with no extra libraries (no backend, no database)
+- Tests with Node.js' built-in `node:test`
+- Deployed as a static site on [Vercel](https://vercel.com)
 
-## Menjalankan secara lokal
+## Running locally
 
-Butuh **Node.js 20.19+ atau 22.12+**.
+Requires **Node.js 20.19+ or 22.12+**.
 
 ```bash
 npm install
-npm run dev      # server pengembangan di http://localhost:5173
+npm run dev      # development server at http://localhost:5173
 ```
 
-| Perintah | Fungsi |
+| Command | What it does |
 |---|---|
-| `npm run dev` | Server pengembangan (ada tombol "Skip (test)" di timer, hanya di mode ini) |
-| `npm test` | Menjalankan semua tes: logika, papan, kurva intensitas, kartu, bahasa, tampilan |
-| `npm run build` | Build produksi ke folder `dist/` |
-| `npm run preview` | Mencoba hasil build secara lokal (termasuk mode offline) |
+| `npm run dev` | Development server (shows a "Skip (test)" button on timers, dev mode only) |
+| `npm test` | Runs all tests: game logic, boards, intensity curve, cards, translations, UI guards |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serves the production build locally (including offline mode) |
 
-## Deploy ke Vercel
+## Deploying to Vercel
 
-1. Push repo ini ke GitHub (disarankan **privat**).
-2. Di Vercel: **Add New Project** → pilih repo → framework **Vite** (build `npm run build`, output `dist`). Tidak perlu environment variable.
-3. `vercel.json` sudah berisi header keamanan (Content-Security-Policy, anti-iframe, `noindex`) dan aturan cache untuk service worker.
-4. Jika ingin hanya orang tertentu yang bisa membuka, aktifkan **Deployment Protection** di pengaturan proyek Vercel.
+1. Push this repository to GitHub (a **private** repository is recommended).
+2. In Vercel: **Add New Project** → select the repository → framework **Vite** (build `npm run build`, output `dist`). No environment variables are needed.
+3. `vercel.json` already sets security headers (Content-Security-Policy, frame blocking, `noindex`) and the cache rule for the service worker.
+4. To restrict who can open the site, enable **Deployment Protection** in the Vercel project settings.
 
-## Struktur proyek
+## Project structure
 
 ```
 src/
-  App.jsx, Game.jsx, Setup.jsx, Board.jsx …   komponen antarmuka
-  game.js        aturan gerak & kurva intensitas (langkah, peak)
-  boardGen.js    pembuat papan acak yang seimbang
-  turn.js        kartu yang muncul saat pion berhenti (dipakai game & tes simulasi)
-  cards.js       kartu tulisan tangan (Indonesia) + pemilih kartu
-  cards.en.js    terjemahan Inggris kartu tulisan tangan
-  generator.js   generator kartu per langkah (Indonesia & Inggris)
-  i18n.js        teks antarmuka dua bahasa
-  save.js        simpan otomatis di perangkat
-  sound.js       efek suara & musik (Web Audio)
-  *.test.js      tes
-public/          service worker, manifest, ikon
-prompt/          prompt per fitur untuk membangun ulang proyek dengan AI
+  App.jsx, Game.jsx, Setup.jsx, Board.jsx …   UI components
+  game.js        movement rules and the intensity curve (steps, peak)
+  boardGen.js    balanced random board generator
+  turn.js        which cards appear when a token lands (shared by the game and simulation tests)
+  cards.js       handwritten cards (Indonesian) and the card picker
+  cards.en.js    English translations of the handwritten cards
+  generator.js   per-step card generator (Indonesian and English)
+  i18n.js        bilingual interface strings
+  save.js        automatic on-device save
+  sound.js       sound effects and music (Web Audio)
+  *.test.js      tests
+public/          service worker, web manifest, icon
+prompt/          step-by-step prompts for rebuilding the project with AI (in Indonesian)
 ```
 
-## Mengubah isi kartu
+## Editing the cards
 
-- **Kartu tulisan tangan:** `src/cards.js`. Setiap kartu punya `step` (1–10) dan `tags` (aktivitas untuk batasan). Tambahkan terjemahannya di `src/cards.en.js`.
-- **Kartu generator:** `src/generator.js` — aksi, cara, dan posisi per langkah, dengan padanan Inggris di array paralel.
-- Jalankan `npm test` setelah mengubah. Tes akan gagal jika kartu ditaruh di langkah yang salah (misalnya oral sebelum langkah 8), terjemahan hilang, atau ada emoji.
+- **Handwritten cards:** `src/cards.js`. Each card has a `step` (1–10) and `tags` (activities used by the limits checklist). Add the English version to `src/cards.en.js`.
+- **Generated cards:** `src/generator.js` — actions, styles, and positions per step, with English equivalents in parallel arrays.
+- Run `npm test` after editing. The tests fail if a card is placed on the wrong step (for example, oral before step 8), a translation is missing, or an emoji slips in.
 
-## Privasi & keamanan
+## Privacy and security
 
-- Tidak ada server, akun, atau analitik. Semua data (progres, bahasa, pengaturan suara) hanya disimpan di `localStorage` perangkat yang dipakai.
-- Tombol **Keluar** menghapus progres yang tersimpan. Perhatikan ini jika perangkat dipakai bersama.
-- Data dari penyimpanan divalidasi sebelum dipakai; teks pemain dan kartu dirender lewat React (otomatis di-escape).
+- No server, accounts, or analytics. All data (progress, language, sound settings) lives only in the `localStorage` of the device being used.
+- The **Exit** button deletes saved progress. Keep this in mind on shared devices.
+- Stored data is validated before use, and player names and card text are rendered through React (escaped automatically).
 
-## Membangun ulang dari prompt
+## Rebuilding from the prompts
 
-Folder [`prompt/`](prompt/README.md) berisi prompt per fitur, berurutan dari setup proyek sampai deploy. Bisa dipakai untuk membangun ulang atau mengembangkan game ini dengan bantuan AI.
+The [`prompt/`](prompt/README.md) folder contains ordered, per-feature prompts — from project setup to deployment — that can be used to rebuild or extend this game with an AI assistant. The prompts are written in Indonesian.
 
-## Lisensi
+## License
 
-Kode dirilis di bawah [Lisensi MIT](LICENSE).
+Released under the [MIT License](LICENSE).
